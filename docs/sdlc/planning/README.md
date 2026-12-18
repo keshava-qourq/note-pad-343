@@ -3,75 +3,145 @@
 > Maintained by QuorQ AI SDLC. Text between `sdlc:auto` markers is regenerated; anything outside them is yours and is kept.
 
 <!-- sdlc:auto:start narrative -->
-### PLAN-EPIC-001 · approved · source: plan:EPIC-001
+### PLAN-EPIC-001 · approved · source: planning:EPIC-001
 
-Epic: Accounts and sign-in. Lets people create a private account, sign in and out, and delete the account with its notes.
+Covers sign-up, sign-in/sign-out and account deletion so each user has a private, secured account for their own notes.
 
-Goal: give each user a private, secure account for their own notes.
-Stories: US-001, US-002, US-003.
+- Epic: Accounts and sign-in (EPIC-001)
+- Stories: US-001, US-002, US-003
+- Story points: 13 (5 + 5 + 3)
+- Roles: backend-agent for all three stories
+- Scheduled in Sprint 1 (per sprint goal)
 
-**Related:** EPIC-001, US-001, US-002, US-003, REQ-FR-ACCOUNTS, REQ-FR-SETTINGS
+**Related:** US-001, US-002, US-003
 
-### PLAN-EPIC-002 · approved · source: plan:EPIC-002
+### PLAN-EPIC-002 · approved · source: planning:EPIC-002
 
-Epic: Creating and editing notes. Covers writing, changing, autosaving and deleting plain-text notes.
+Covers creating, editing, autosaving and deleting plain-text notes.
 
-Goal: let signed-in users capture and maintain plain-text notes without losing work.
-Stories: US-004, US-005, US-006, US-007.
+- Epic: Creating and editing notes (EPIC-002)
+- Stories: US-004, US-005, US-006, US-007
+- Story points: 13 (3 + 3 + 5 + 2)
+- Roles: backend-agent for US-004, US-005, US-007; frontend-agent for US-006
+- Scheduled in Sprint 2 (per sprint goal)
 
-**Related:** EPIC-002, US-004, US-005, US-006, US-007, REQ-FR-WRITING
+**Related:** US-004, US-005, US-006, US-007
 
-### PLAN-EPIC-003 · approved · source: plan:EPIC-003
+### PLAN-EPIC-003 · approved · source: planning:EPIC-003
 
-Epic: Finding notes. Covers the last-edited list and search of a user's own notes.
+Covers listing notes by last edited and searching across the user's own notes so they can be found quickly.
 
-Goal: help users get back to and find their notes quickly.
-Stories: US-008, US-009.
+- Epic: Finding notes (EPIC-003)
+- Stories: US-008, US-009
+- Story points: 8 (3 + 5)
+- Roles: backend-agent for both stories
+- Scheduled in Sprint 3 (per sprint goal)
 
-**Related:** EPIC-003, US-008, US-009, REQ-FR-FINDING
+**Related:** US-008, US-009
 
-### PLAN-EPIC-004 · approved · source: plan:EPIC-004
+### PLAN-EPIC-004 · approved · source: planning:EPIC-004
 
-Epic: Privacy, protection and notices. Keeps notes private and encrypted, and warns users against storing sensitive utility data.
+Covers per-owner note privacy, encryption in transit and at rest, and a notice against storing sensitive utility or customer data.
 
-Goal: keep personal notes confidential at a basic good-practice level and keep sensitive utility or customer data out of the app.
-Stories: US-010, US-011, US-012.
+- Epic: Privacy, protection and notices (EPIC-004)
+- Stories: US-010, US-011, US-012
+- Story points: 8 (3 + 3 + 2)
+- Roles: security-agent for US-010; devops-agent for US-011; frontend-agent for US-012
+- Scheduled in Sprint 3 (per sprint goal)
 
-**Related:** EPIC-004, US-010, US-011, US-012, REQ-FR-PRIVACY
+**Related:** US-010, US-011, US-012
 
-### PLAN-EPIC-005 · approved · source: plan:EPIC-005
+### PLAN-EPIC-005 · approved · source: planning:EPIC-005
 
-Epic: Devices and availability. Covers sync across devices, responsive layout and clear connection-needed messaging.
+Covers cross-device availability of notes, a responsive layout for desktop and mobile browsers, and clear handling of lost connections (no offline mode).
 
-Goal: make notes usable on desktop and phone browsers, with honest messaging when there is no connection.
-Stories: US-013, US-014, US-015.
+- Epic: Devices and availability (EPIC-005)
+- Stories: US-013, US-014, US-015
+- Story points: 10 (2 + 5 + 3)
+- Roles: qa-agent for US-013; frontend-agent for US-014 and US-015
+- Scheduled in Sprint 3 (per sprint goal)
 
-**Related:** EPIC-005, US-013, US-014, US-015, REQ-FR-DEVICES
+**Related:** US-013, US-014, US-015
 
-### PLAN-EPIC-006 · approved · source: plan:EPIC-006
+### PLAN-EPIC-006 · approved · source: planning:EPIC-006
 
-Epic: Platform, hosting and cost. Covers the web API, PostgreSQL 16 storage on Google Cloud and keeping the app free.
+Covers the platform foundation: a web API behind the screens, PostgreSQL 16 storage on Google Cloud, and a free-to-use app with no billing.
 
-Goal: provide the server-side platform that keeps data durable, separate from the screens, and free for users.
-Stories: US-016, US-017, US-018.
+- Epic: Platform, hosting and cost (EPIC-006)
+- Stories: US-016, US-017, US-018
+- Story points: 11 (5 + 5 + 1)
+- Roles: backend-agent for US-016; devops-agent for US-017; qa-agent for US-018
+- Scheduled in Sprint 1 (per sprint goal)
 
-**Related:** EPIC-006, US-016, US-017, US-018, REQ-FR-BACKEND, REQ-STACK
+**Related:** US-016, US-017, US-018
 
-### PLAN-EPIC-007 · approved · source: plan:EPIC-007
+### PLAN-EPIC-007 · approved · source: planning:EPIC-007
 
-Epic: Documentation. Covers basic setup and usage guides.
+Covers basic written setup and usage documentation for the notepad.
 
-Goal: let someone set up and run the app and learn to use it, with secrets shown only as placeholders.
-Stories: US-019.
+- Epic: Documentation (EPIC-007)
+- Stories: US-019
+- Story points: 3
+- Roles: devops-agent
+- Scheduled in Sprint 3 (per sprint goal)
 
-**Related:** EPIC-007, US-019, NFR-019
+**Related:** US-019
 
-### PLAN-EPIC-008 · approved · source: plan:EPIC-008
+### PLAN-EPIC-008 · approved · source: planning:EPIC-008
 
-Epic: Assumptions and exclusions for this version. Records what is assumed and left out so the personal notepad is not mistaken for a utility system.
+Records the confirmed assumptions and exclusions for this version so scope stays small and the app is not mistaken for a utility system.
 
-Goal: keep scope small and state assumptions and exclusions explicitly in the requirements.
-Stories: US-020.
+- Epic: Assumptions and exclusions for this version (EPIC-008)
+- Stories: US-020
+- Story points: 1
+- Roles: qa-agent
+- Sprint: not named in any sprint goal in the approved plan, so no sprint is recorded for this epic.
 
-**Related:** EPIC-008, US-020, REQ-SCOPE, NFR-008, NFR-009
+**Related:** US-020
+
+### PLAN-SPRINT-1 · approved · source: plan:SPRINT-1
+
+Sprint 1 targets the platform, hosting and cost epic together with accounts and sign-in. Capacity is 30 points.
+
+- Plan: approved, version 1
+- Goal: EPIC-006 Platform, hosting and cost + EPIC-001 Accounts and sign-in
+- Capacity: 30
+- Stories implied by the goal: US-016, US-017, US-018, US-001, US-002, US-003 (24 points in total)
+- Note: the plan does not list sprint-to-story assignments explicitly; they are derived from the goal.
+
+**Related:** EPIC-006, EPIC-001, US-016, US-017, US-018, US-001, US-002, US-003
+
+### PLAN-SPRINT-2 · approved · source: plan:SPRINT-2
+
+Sprint 2 targets creating and editing notes. Capacity is 30 points.
+
+- Plan: approved, version 1
+- Goal: EPIC-002 Creating and editing notes
+- Capacity: 30
+- Stories implied by the goal: US-004, US-005, US-006, US-007 (13 points in total)
+- Note: the plan does not list sprint-to-story assignments explicitly; they are derived from the goal.
+
+**Related:** EPIC-002, US-004, US-005, US-006, US-007
+
+### PLAN-SPRINT-3 · approved · source: plan:SPRINT-3
+
+Sprint 3 combines four epics: finding notes, privacy and notices, devices and availability, and documentation. Capacity is 30 points.
+
+- Plan: approved, version 1
+- Goal: EPIC-003 Finding notes + EPIC-004 Privacy, protection and notices + EPIC-005 Devices and availability + EPIC-007 Documentation
+- Capacity: 30
+- Stories implied by the goal: US-008, US-009, US-010, US-011, US-012, US-013, US-014, US-015, US-019 (29 points in total, close to capacity)
+- Note: the plan does not list sprint-to-story assignments explicitly; they are derived from the goal.
+
+**Related:** EPIC-003, EPIC-004, EPIC-005, EPIC-007, US-008, US-009, US-010, US-011, US-012, US-013, US-014, US-015, US-019
+
+### PLAN-SPRINT-4 · approved · source: plan:SPRINT-4
+
+Sprint 4 is focused on non-functional requirements and validation. Capacity is 30 points.
+
+- Plan: approved, version 1
+- Goal: Non-functional requirements and validation
+- Capacity: 30
+- The goal names no epics and the plan attaches no story items to this sprint.
+- EPIC-008 / US-020 (1 point) is not named in any sprint goal, so its sprint is not recorded.
 <!-- sdlc:auto:end narrative -->
