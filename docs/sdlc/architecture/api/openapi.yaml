@@ -2,6 +2,246 @@
 openapi: 3.1.0
 info:
   title: note-pad
-  version: architecture-v0
+  version: architecture-v1
   description: Designed API from the approved architecture (not extracted from code).
-paths: {}
+paths:
+  /account:
+    delete:
+      summary: Permanently delete the account, all sessions and all notes. The UI
+        asks for confirmation first.
+      description: Permanently delete the account, all sessions and all notes. The
+        UI asks for confirmation first.
+      operationId: delete_account
+      parameters: []
+      responses:
+        '200':
+          description: 204 or 401
+      security:
+      - bearerAuth: []
+  /auth/login:
+    post:
+      summary: Sign in. A wrong password or unknown email gives the same generic 401.
+      description: Sign in. A wrong password or unknown email gives the same generic
+        401.
+      operationId: post_auth_login
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{email, password}'
+      responses:
+        '200':
+          description: 200 {token, user:{id,email}} or 401 {message}
+  /auth/logout:
+    post:
+      summary: Revoke the current session on the server.
+      description: Revoke the current session on the server.
+      operationId: post_auth_logout
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: none
+      responses:
+        '200':
+          description: '204'
+      security:
+      - bearerAuth: []
+  /auth/me:
+    get:
+      summary: Return the current user, used to check the session on load.
+      description: Return the current user, used to check the session on load.
+      operationId: get_auth_me
+      parameters: []
+      responses:
+        '200':
+          description: 200 {id,email} or 401
+      security:
+      - bearerAuth: []
+  /auth/signup:
+    post:
+      summary: Create an account and sign in. Rejects invalid email, short password,
+        or duplicate email (409 with a clear message).
+      description: Create an account and sign in. Rejects invalid email, short password,
+        or duplicate email (409 with a clear message).
+      operationId: post_auth_signup
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{email, password}'
+      responses:
+        '200':
+          description: 201 {token, user:{id,email}} or 409/422 with field errors
+  /health:
+    get:
+      summary: Liveness check for deployment.
+      description: Liveness check for deployment.
+      operationId: get_health
+      parameters: []
+      responses:
+        '200':
+          description: 200 {status}
+  /notes:
+    get:
+      summary: List the user's notes, newest edited first. An optional q searches
+        title and body, case-insensitive.
+      description: List the user's notes, newest edited first. An optional q searches
+        title and body, case-insensitive.
+      operationId: get_notes
+      parameters: []
+      responses:
+        '200':
+          description: 200 [{id,title,body_preview,updated_at}]
+      security:
+      - bearerAuth: []
+    post:
+      summary: Create a note (also used by the first autosave).
+      description: Create a note (also used by the first autosave).
+      operationId: post_notes
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{title, body}'
+      responses:
+        '200':
+          description: 201 {id,title,body,created_at,updated_at}
+      security:
+      - bearerAuth: []
+  /notes/{id}:
+    get:
+      summary: Read one of the user's notes. Another user's id returns 404.
+      description: Read one of the user's notes. Another user's id returns 404.
+      operationId: get_notes_id
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 200 {id,title,body,updated_at} or 404
+      security:
+      - bearerAuth: []
+    put:
+      summary: Update title and body (manual save and autosave) and bump updated_at.
+      description: Update title and body (manual save and autosave) and bump updated_at.
+      operationId: put_notes_id
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{title, body}'
+      responses:
+        '200':
+          description: 200 {id,title,body,updated_at} or 404
+      security:
+      - bearerAuth: []
+    delete:
+      summary: Permanently delete one of the user's notes.
+      description: Permanently delete one of the user's notes.
+      operationId: delete_notes_id
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 204 or 404
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    users:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+        password_hash:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - email
+      - password_hash
+      - created_at
+    sessions:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        token_hash:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        last_seen_at:
+          type: string
+          format: date-time
+        revoked_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - user_id
+      - token_hash
+      - created_at
+      - last_seen_at
+    notes:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        body:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - user_id
+      - title
+      - body
+      - created_at
+      - updated_at
